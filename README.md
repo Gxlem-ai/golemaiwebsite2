@@ -41,7 +41,7 @@ The site deploys on Vercel and owns the **https://golemai.pro** domain. Producti
 | `DEMO_REQUEST_WEBHOOK_URL` | HTTPS endpoint that receives each demo request as a JSON `POST` (CRM intake, Zapier/Make hook, Slack incoming webhook, etc.). |
 | `CANNABIS_ORIGIN` | Optional (the old name `CONTROLLED_RETAIL_ORIGIN` still works), read at build time. Vercel URL of the `golem-intelligence` project. Defaults to `https://golem-intelligence-wheat.vercel.app`. |
 | `HARD_QUESTIONS_ORIGIN` | Optional, read at build time. Vercel URL of the `golem-hq` project. Defaults to `https://golem-hq.vercel.app`. |
-| `DOCUMENTATION_ORIGIN` | Read at build time. Production Vercel URL of the `golem-docs` project. `/documentation` is a 404 until it is set. |
+| `DOCUMENTATION_ORIGIN` | Optional, read at build time. Production Vercel URL of the `golem-docs` project. Defaults to `https://golem-docs-puce.vercel.app`. |
 
 ### Sibling sites served under golemai.pro paths
 
