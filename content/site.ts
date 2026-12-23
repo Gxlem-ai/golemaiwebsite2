@@ -16,8 +16,10 @@ export const BRAND = {
 } as const;
 
 export const NAV = [
-  { label: "Product", href: "/product" },
-  { label: "About Us", href: "/about" },
+  { label: "Product", href: "/product", separateApp: false },
+  { label: "About Us", href: "/about", separateApp: false },
+  // Served by the golem-docs project (see next.config.mjs), so it needs a full page load.
+  { label: "Documentation", href: "/documentation", separateApp: true },
 ] as const;
 
 export const PRIMARY_CTA = { label: "Request a demo", href: "#contact" } as const;
