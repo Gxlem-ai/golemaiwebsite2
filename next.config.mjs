@@ -15,8 +15,8 @@ const CANNABIS_ORIGIN =
   "https://golem-intelligence-wheat.vercel.app";
 const HARD_QUESTIONS_ORIGIN =
   process.env.HARD_QUESTIONS_ORIGIN ?? "https://golem-hq.vercel.app";
-// No default: /documentation stays a 404 until this is set in Vercel.
-const DOCUMENTATION_ORIGIN = process.env.DOCUMENTATION_ORIGIN?.replace(/\/+$/, "");
+const DOCUMENTATION_ORIGIN =
+  process.env.DOCUMENTATION_ORIGIN ?? "https://golem-docs-puce.vercel.app";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -28,9 +28,7 @@ const nextConfig = {
       { source: "/controlled-retail", destination: "/cannabis", permanent: true },
       { source: "/controlled-retail/:path*", destination: "/cannabis/:path*", permanent: true },
       // Archived editions of the docs link to the working draft at /docs.
-      ...(DOCUMENTATION_ORIGIN
-        ? [{ source: "/docs/:path*", destination: "/documentation/docs/:path*", permanent: false }]
-        : []),
+      { source: "/docs/:path*", destination: "/documentation/docs/:path*", permanent: false },
     ];
   },
 
@@ -59,18 +57,14 @@ const nextConfig = {
       // Gxlem-ai/golem-docs — the internal handbook, behind its own login. It
       // is built with `basePath: "/documentation"`, so the full path is passed
       // through. It marks every response private so this CDN never stores one.
-      ...(DOCUMENTATION_ORIGIN
-        ? [
-            {
-              source: "/documentation",
-              destination: `${DOCUMENTATION_ORIGIN}/documentation`,
-            },
-            {
-              source: "/documentation/:path*",
-              destination: `${DOCUMENTATION_ORIGIN}/documentation/:path*`,
-            },
-          ]
-        : []),
+      {
+        source: "/documentation",
+        destination: `${DOCUMENTATION_ORIGIN}/documentation`,
+      },
+      {
+        source: "/documentation/:path*",
+        destination: `${DOCUMENTATION_ORIGIN}/documentation/:path*`,
+      },
     ];
   },
 };
