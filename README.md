@@ -41,6 +41,7 @@ The site deploys on Vercel and owns the **https://golemai.pro** domain. Producti
 | `DEMO_REQUEST_WEBHOOK_URL` | HTTPS endpoint that receives each demo request as a JSON `POST` (CRM intake, Zapier/Make hook, Slack incoming webhook, etc.). |
 | `CANNABIS_ORIGIN` | Optional (the old name `CONTROLLED_RETAIL_ORIGIN` still works), read at build time. Vercel URL of the `golem-intelligence` project. Defaults to `https://golem-intelligence-wheat.vercel.app`. |
 | `HARD_QUESTIONS_ORIGIN` | Optional, read at build time. Vercel URL of the `golem-hq` project. Defaults to `https://golem-hq.vercel.app`. |
+| `DOCUMENTATION_ORIGIN` | Read at build time. Production Vercel URL of the `golem-docs` project. `/documentation` is a 404 until it is set. |
 
 ### Sibling sites served under golemai.pro paths
 
@@ -50,8 +51,9 @@ A Vercel domain attaches to a whole project, so other projects are served under 
 | --- | --- | --- |
 | `/cannabis` | `Gxlem-ai/golem-intelligence` (old `/controlled-retail` URLs redirect here) | Built with `basePath: "/cannabis"`, so its pages and `/_next` assets are proxied with the prefix intact. |
 | `/hard-questions` | `Gxlem-ai/golem-hq` | Single self-contained page; no basePath needed. |
+| `/documentation` | `Gxlem-ai/golem-docs` | Built with `basePath: "/documentation"`. Has its own login. `/docs` redirects here. |
 
-Rewrites are evaluated at build time, so changing either `*_ORIGIN` variable needs a redeploy. The target project must not have Vercel Deployment Protection enabled on production, or the proxied requests get a 401.
+Rewrites are evaluated at build time, so changing any `*_ORIGIN` variable needs a redeploy. The target project must not have Vercel Deployment Protection enabled on production, or the proxied requests get a 401.
 
 ## Demo request form
 
