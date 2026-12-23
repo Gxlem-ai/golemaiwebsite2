@@ -98,8 +98,9 @@ export function SiteHeader() {
         >
           {NAV.map((item) => {
             const active = pathname === item.href;
+            const Item = item.separateApp ? "a" : Link;
             return (
-              <Link
+              <Item
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
@@ -117,7 +118,7 @@ export function SiteHeader() {
                     className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
                   />
                 ) : null}
-              </Link>
+              </Item>
             );
           })}
         </nav>
@@ -151,8 +152,9 @@ export function SiteHeader() {
             >
               {NAV.map((item) => {
                 const active = pathname === item.href;
+                const Item = item.separateApp ? "a" : Link;
                 return (
-                  <Link
+                  <Item
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
@@ -163,7 +165,7 @@ export function SiteHeader() {
                   >
                     {item.label}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 text-faint" />
-                  </Link>
+                  </Item>
                 );
               })}
             </motion.nav>

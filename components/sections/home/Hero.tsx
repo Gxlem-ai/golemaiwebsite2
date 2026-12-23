@@ -32,19 +32,7 @@ export function HomeHero() {
           transition={{ staggerChildren: 0.07 }}
           className="max-w-[560px]"
         >
-          <motion.p
-            variants={rise}
-            className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-wash px-3.5 py-1.5 text-[12.5px] font-medium leading-none text-ink"
-          >
-            <span aria-hidden="true" className="relative flex h-[7px] w-[7px]">
-              <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
-              <span className="relative h-[7px] w-[7px] rounded-full bg-accent" />
-            </span>
-            <span className="sm:hidden">{hero.badgeShort}</span>
-            <span className="hidden sm:inline">{hero.badge}</span>
-          </motion.p>
-
-          <motion.div variants={rise} className="mt-6">
+          <motion.div variants={rise}>
             <TwoTone as="h1" className="text-h1" lead={hero.h1Lead} rest={hero.h1Muted} />
           </motion.div>
 
