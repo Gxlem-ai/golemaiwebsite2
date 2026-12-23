@@ -2,8 +2,6 @@
 
 export const HOME = {
   hero: {
-    badge: "Agentic Operations Platform · Human-approved by Design",
-    badgeShort: "Agentic Operations Platform",
     h1Lead: "Operational intelligence, built on the point of sale.",
     h1Muted: "Approved by you before it acts, and on the record once it has.",
     body: "GOLEM connects to the point-of-sale and back-office systems a business already runs. It forecasts demand, prepares ordering, pricing and staffing decisions, and executes them once an operator approves. One integration covers any POS and every location.",
